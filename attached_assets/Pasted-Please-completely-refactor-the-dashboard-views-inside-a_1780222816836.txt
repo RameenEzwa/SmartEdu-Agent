@@ -1,0 +1,24 @@
+Please completely refactor the dashboard views inside app.py to implement a clean option-bar menu structure, fix all "ModuleNotFoundError" errors, and completely refresh the color theme.
+
+Apply these precise structural and visual updates:
+
+1. BRIGHT CANVA-STYLE SHADING & TYPOGRAPHY FIX
+- Change the background to a crisp, ultra-clean bright tone (like #F8FAFC or #FFFFFF). 
+- Ensure all typed input text and headers are rendered in high-contrast dark color tones (like #0F172A or #1E293B) so text is perfectly readable.
+- Switch the color scheme away from harsh red and dark blue. Use a sophisticated palette utilizing different shades of a unified modern color family (such as a premium Emerald, Deep Indigo, or Clean Teal monochromatic shade profile).
+
+2. STUDENT WORKSPACE RESTRUCTURE (MENU BAR SEPARATION)
+Inside the Student Dashboard, add a clean secondary navigation menu (using st.radio or an option bar layout) to split features into 3 isolated screens. Do not show them all at once:
+- "🔮 AI Score Prediction" -> Show ONLY the input sliders and the predictive score gauge.
+- "💡 Personalised Recommendations" -> Show ONLY the LMSYS guided tips.
+- "💬 AI Chatbot Workspace" -> A clean, dedicated chat interface text input area where students can ask anything.
+
+3. TEACHER DASHBOARD FIXES & SEGREGATION
+- Fix the missing module errors immediately by removing any rogue third-party plotting imports and replacing them entirely with standard, native Streamlit or Plotly Express calls.
+- Separate the metrics into distinct clickable menu options: "📈 Charts & Distributions", "⚠️ At-Risk Tracker", and "📊 Factor Comparisons".
+- Ensure that clicking "Charts & Distributions" ONLY displays that specific chart element, hiding the other components until their respective menu options are selected.
+
+4. ADMIN DASHBOARD ROUTING & ERROR RESOLUTIONS
+- Fix the "ModuleNotFoundError" crash occurring inside the "Score Distribution by Feature" view.
+- Fix the crash inside the "Raw Data Viewer" option and the "Data Integrity Check" option by ensuring dataframes are rendered using the standard, robust 'st.dataframe(df)' command without calling uninstalled external dependencies.
+- Ensure all 6,607 records load smoothly on selection.
