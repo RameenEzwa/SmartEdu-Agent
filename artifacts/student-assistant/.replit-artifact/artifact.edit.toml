@@ -1,0 +1,12 @@
+kind = "web"
+previewPath = "/"
+title = "AI Student Performance Assistant"
+version = "1.0.0"
+
+[[services]]
+localPort = 5000
+name = "Streamlit App"
+paths = ["/"]
+
+[services.development]
+run = "cd /home/runner/workspace/ai-student-assistant && python3.11 -m streamlit run app.py"
