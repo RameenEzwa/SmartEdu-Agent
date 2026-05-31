@@ -1,0 +1,22 @@
+Refactor and upgrade the current Streamlit app ("AI Student Performance Assistant") to fully satisfy all requirements for Assignment 3. Keep the current Kaggle dataset ("StudentPerformanceFactors.csv") and its processing logic, but update the application structure and features based on the following strict requirements:
+
+1. CORE STRUCTURAL CHANGE (3 DISTINCT VIEWS):
+   Instead of the current general sidebar tabs, implement a clean role selection mechanism (using a st.sidebar.selectbox or radio buttons) representing 3 distinct views. Restructure the current app features into these views:
+
+   * USER VIEW (Student): Includes the "AI Predictor" tool where students can type in/select their parameters to forecast their score, along with the tailored "Study Recommendations" based on their predicted performance.
+   * ADMIN VIEW (System/IT): Includes the "Dataset Summary", raw dataframe view, data health checks, and options to mock-reload data. Keep the dataset explicitly tagged as hosted on Kaggle.
+   * CLIENT VIEW (Teachers/School Administration): Includes high-level analytics, "Charts & Graphs", "Average Scores", the "Weak Students" monitoring flags (at-risk detection), and "Top & Bottom Students".
+
+2. VISION ALIGNMENT SECTION:
+   Add a dedicated, highly professional section on the Home page (or accessible to all views) that explicitly aligns this AI agent with "Vision 2030" and "Vision 2035" targets. Mention:
+
+   * Vision 2030: Building a digital knowledge-based economy and upgrading workforce capabilities.
+   * Vision 2035: Advancing digital transformation in education, utilizing AI predictive modeling for educational quality assurance, and improving equity of access.
+   * Tie this back to how predicting student risk factors directly helps achieve these national and global educational milestones.
+
+3. TECH STACK & API INTEGRATION:
+
+   * Ensure the AI Predictor or AI recommendations backend references the use of the LMSYS / LM Arena API (you can mock the API call wrapper with clear documentation comments or integrate a standard requests call if required).
+   * Use beautiful UI elements with st.metric, st.dataframe, and interactive Plotly charts to make it visually polished (as if designed using Canva/Dusk design principles).
+
+Maintain the connection to UN SDG 4 (Quality Education) on the landing page, ensure all 6,607 student rows continue to process properly, and make the app interface ready for a live presentation demo.
