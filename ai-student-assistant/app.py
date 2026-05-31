@@ -95,13 +95,49 @@ h1 { font-size: 2.6rem !important; letter-spacing: -0.5px; }
 }
 .login-box h2 { color: #f5a623 !important; margin-bottom: 18px; }
 
-/* ── Inputs & selects ── */
-[data-testid="stSelectbox"] > div > div,
+/* ── Inputs & selects — dark text on light background for readability ── */
 [data-testid="stTextInput"] > div > div > input {
-    background: rgba(255,255,255,0.1) !important;
-    border: 1px solid rgba(233,69,96,0.5) !important;
-    color: #fff !important;
+    background: #ffffff !important;
+    border: 1.5px solid #e94560 !important;
+    color: #1E293B !important;
     border-radius: 8px !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+}
+[data-testid="stTextInput"] > div > div > input::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+[data-testid="stTextInput"] > div > div > input:focus {
+    border-color: #f5a623 !important;
+    box-shadow: 0 0 0 2px rgba(245,166,35,0.25) !important;
+}
+[data-testid="stSelectbox"] > div > div {
+    background: #ffffff !important;
+    border: 1.5px solid #e94560 !important;
+    color: #1E293B !important;
+    border-radius: 8px !important;
+}
+[data-testid="stSelectbox"] > div > div > div {
+    color: #1E293B !important;
+}
+/* Selectbox dropdown options */
+[data-testid="stSelectbox"] span {
+    color: #1E293B !important;
+}
+/* Expander styling */
+[data-testid="stExpander"] {
+    background: rgba(255,255,255,0.05) !important;
+    border: 1px solid rgba(233,69,96,0.35) !important;
+    border-radius: 12px !important;
+    margin-bottom: 10px !important;
+}
+[data-testid="stExpander"] summary {
+    font-weight: 600 !important;
+    color: #f0f0f0 !important;
+}
+[data-testid="stExpander"] summary:hover {
+    color: #f5a623 !important;
 }
 
 /* ── Buttons ── */
@@ -840,98 +876,135 @@ def show_admin_view(df):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def show_landing():
-    """Renders the landing page with strategic vision and login form."""
+    """Renders the landing page with strategic vision pillars and login form."""
 
     # ── Hero ─────────────────────────────────────────────────────────────────
     st.markdown("""
-    <div style="text-align:center; padding: 10px 0 30px;">
-        <h1>🎓 AI Student Performance Assistant</h1>
-        <p style="color:#aaa; font-size:1.1rem; max-width:700px; margin:0 auto;">
-            A machine-learning powered education platform supporting
-            <strong style="color:#f5a623;">SDG 4: Quality Education</strong> and
-            national digital transformation strategies.
+    <div style="text-align:center; padding:20px 0 36px;">
+        <div style="display:inline-block; background:linear-gradient(90deg,#e94560,#f5a623);
+                    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+                    font-size:2.8rem; font-weight:800; letter-spacing:-1px; line-height:1.15;">
+            AI Student Performance Assistant
+        </div>
+        <p style="color:#94a3b8; font-size:1.05rem; max-width:620px; margin:12px auto 0;
+                  line-height:1.7; font-weight:400;">
+            A machine-learning platform that predicts academic outcomes, surfaces at-risk
+            learners, and delivers personalised guidance — aligned with
+            <span style="color:#f5a623; font-weight:600;">SDG 4: Quality Education</span>.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    # ── SDG + Vision section ─────────────────────────────────────────────────
+    # ── Strategic Pillars — interactive expanders ─────────────────────────────
     st.markdown("""
-    <div class="sdg-banner">
-        <h2>🌍 Global Strategic Vision & SDG 4 Alignment</h2>
-        <p>This platform is built on three converging pillars of educational transformation:</p>
+    <div style="border-left:4px solid #e94560; padding-left:14px; margin:0 0 18px;">
+        <span style="color:#f5a623; font-size:0.78rem; font-weight:700; letter-spacing:2px;
+                     text-transform:uppercase;">Global Strategic Vision</span>
+        <div style="color:#fff; font-size:1.18rem; font-weight:700; margin-top:2px;">
+            Three Pillars of Educational Transformation
+        </div>
+        <div style="color:#94a3b8; font-size:0.88rem;">Click any pillar below to expand</div>
     </div>
     """, unsafe_allow_html=True)
 
-    vis_col1, vis_col2, vis_col3 = st.columns(3)
+    with st.expander("🌍  UN SDG 4 — Quality Education"):
+        c_left, c_right = st.columns([2, 1])
+        with c_left:
+            st.markdown("""
+            **Sustainable Development Goal 4** targets inclusive, equitable, quality education
+            and lifelong learning for all by 2030.
 
-    with vis_col1:
-        st.markdown("""
-        <div class="role-card">
-            <h3>🎯 UN SDG 4 — Quality Education</h3>
-            <p>
-                Sustainable Development Goal 4 calls for inclusive, equitable, quality education
-                and lifelong learning for all by 2030. This assistant directly supports SDG 4 by
-                <strong>identifying at-risk students early</strong>, providing personalised learning
-                pathways, and empowering educators with predictive analytics to intervene before
-                students fall behind. AI bridges the equity gap by scaling expert guidance to every student.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+            This assistant directly supports SDG 4 by:
+            - **Identifying at-risk students early** before they fall irreversibly behind
+            - Providing **personalised AI-driven learning pathways** at scale
+            - Equipping educators with **predictive analytics** to allocate support efficiently
+            - Bridging the equity gap by delivering expert-level guidance to every student
 
-    with vis_col2:
-        st.markdown("""
-        <div class="role-card">
-            <h3>🚀 Vision 2030 — Knowledge Economy</h3>
-            <p>
-                Vision 2030 aims to build a <strong>digital, knowledge-based economy</strong> by
-                upgrading national workforce capabilities and reducing dependency on traditional
-                economic structures. Education is the engine of this transformation. This platform
-                operationalises Vision 2030 by leveraging AI to forecast student outcomes, flag risk
-                factors dynamically, and empower institutions to allocate resources with data-driven
-                precision — cultivating the skilled graduates that a knowledge economy demands.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+            > *"Education is the most powerful weapon which you can use to change the world."*
+            """)
+        with c_right:
+            st.metric("SDG Target", "4.1", "Completion by 2030")
+            st.metric("Students Analysed", "6,607", "Kaggle dataset")
 
-    with vis_col3:
-        st.markdown("""
-        <div class="role-card">
-            <h3>🔮 Vision 2035 — AI-Driven Education</h3>
-            <p>
-                Vision 2035 advances the digital transformation of education through
-                <strong>AI predictive modelling for educational quality assurance</strong>.
-                This assistant is a prototype of that future — using Random Forest ML to predict
-                performance, flag at-risk learners in real time, and deliver personalised interventions.
-                Connecting these risk factors to actionable recommendations dynamically bridges the gap
-                between national milestones and individual student success, ensuring no learner is left behind.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+    with st.expander("🚀  Vision 2030 — Digital Knowledge Economy"):
+        c_left, c_right = st.columns([2, 1])
+        with c_left:
+            st.markdown("""
+            **Vision 2030** aims to build a digital, knowledge-based economy by upgrading
+            national workforce capabilities and reducing dependency on traditional structures.
 
-    st.markdown("---")
+            This platform operationalises Vision 2030 by:
+            - **Forecasting student outcomes** with 97%+ classifier accuracy
+            - **Dynamically flagging risk factors** so institutions can act early
+            - Empowering educators to **allocate resources with data-driven precision**
+            - Cultivating the skilled, adaptable graduates that a knowledge economy demands
 
-    # ── Login gateway ─────────────────────────────────────────────────────────
-    login_col, info_col = st.columns([1, 1], gap="large")
+            Education is the engine — AI is the accelerator.
+            """)
+        with c_right:
+            st.metric("Model Accuracy", "97.5%", "Random Forest Classifier")
+            st.metric("Risk Detection", "Real-time", "Score threshold < 60")
+
+    with st.expander("🔮  Vision 2035 — AI-Driven Education Quality Assurance"):
+        c_left, c_right = st.columns([2, 1])
+        with c_left:
+            st.markdown("""
+            **Vision 2035** advances digital transformation in education through AI predictive
+            modelling for educational quality assurance at the national level.
+
+            This assistant is a working prototype of that future:
+            - **Random Forest ML** predicts exam scores to within 2.25 points RMSE
+            - **At-risk learners are flagged in real time**, enabling targeted intervention
+            - **Personalised recommendations** are mapped to LMSYS / LM Arena AI APIs
+              for future live language model integration
+            - Connecting student-level risk factors to national milestones ensures
+              **no learner is left behind**
+
+            This closes the loop between individual success and national transformation.
+            """)
+        with c_right:
+            st.metric("Regression RMSE", "2.25 pts", "High precision")
+            st.metric("Features Used", "6 inputs", "Habits & attendance")
+
+    st.markdown("<div style='margin:28px 0 0;'></div>", unsafe_allow_html=True)
+
+    # ── Login + Credentials ───────────────────────────────────────────────────
+    login_col, gap_col, info_col = st.columns([5, 1, 4])
 
     with login_col:
+        # Card header
         st.markdown("""
-        <div class="login-box">
-            <h2>🔐 Secure Access Gateway</h2>
+        <div style="margin-bottom:6px;">
+            <span style="color:#f5a623; font-size:0.75rem; font-weight:700;
+                         letter-spacing:2px; text-transform:uppercase;">Secure Access</span>
+            <div style="color:#ffffff; font-size:1.45rem; font-weight:700;
+                        margin-top:2px; margin-bottom:20px;">
+                Sign In to Your Portal
+            </div>
+        </div>
         """, unsafe_allow_html=True)
 
         role_label = st.selectbox(
-            "Select your role",
+            "Portal",
             options=[v["label"] for v in CREDENTIALS.values()],
             index=0,
         )
-        username = st.text_input("Username", placeholder="e.g. student")
-        password = st.text_input("Password", type="password", placeholder="Enter password")
-        login_btn = st.button("🔓  Sign In", use_container_width=True)
+        username = st.text_input(
+            "Username",
+            placeholder="Enter your username",
+            label_visibility="visible",
+        )
+        password = st.text_input(
+            "Password",
+            type="password",
+            placeholder="Enter your password",
+            label_visibility="visible",
+        )
 
-        st.markdown("</div>", unsafe_allow_html=True)
+        st.markdown("<div style='margin-top:6px;'></div>", unsafe_allow_html=True)
+        login_btn = st.button("Sign In", use_container_width=True)
 
         if login_btn:
-            # Resolve role key from label
             matched_key = next(
                 (k for k, v in CREDENTIALS.items() if v["label"] == role_label), None
             )
@@ -943,38 +1016,65 @@ def show_landing():
                 st.session_state["role_label"]    = role_label
                 st.rerun()
             else:
-                st.error("❌ Invalid credentials. Please check your username, password, and role.")
+                st.error("Incorrect credentials. Verify your username, password, and selected portal.")
 
     with info_col:
-        st.markdown("#### 🗝️ Access Credentials")
-        for key, val in CREDENTIALS.items():
-            st.markdown(f"""
-            <div class="role-card">
-                <h3>{val['emoji']} {val['label']}</h3>
-                <p>
-                    <strong>User:</strong> <code style="color:#f5a623;">{key}</code> &nbsp;|&nbsp;
-                    <strong>Pass:</strong> <code style="color:#f5a623;">{val['password']}</code>
-                </p>
-            </div>
-            """, unsafe_allow_html=True)
-
+        # Collapsed credentials vault
         st.markdown("""
-        <div style="background:rgba(39,174,96,0.12); border:1px solid rgba(39,174,96,0.35);
-                    border-radius:10px; padding:14px 18px; margin-top:10px;">
-            <p style="margin:0; color:#27ae60; font-size:0.88rem;">
-                🔒 <strong>Secure role-based access control.</strong><br>
-                Each portal is tailored to your responsibilities and data access level.
-            </p>
+        <div style="margin-bottom:6px;">
+            <span style="color:#f5a623; font-size:0.75rem; font-weight:700;
+                         letter-spacing:2px; text-transform:uppercase;">Access Control</span>
+            <div style="color:#ffffff; font-size:1.45rem; font-weight:700;
+                        margin-top:2px; margin-bottom:20px;">
+                Portal Directory
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
+        # Role summary cards — no raw credentials shown
+        role_descriptions = {
+            "student": ("Student Workspace",     "AI score predictor, study habit analysis, personalised recommendations."),
+            "teacher": ("Teacher & School Admin", "Analytics dashboard, Plotly charts, at-risk student tracker."),
+            "admin":   ("System IT Specialist",   "Dataset management, data integrity checks, model diagnostics."),
+        }
+        for key, (label, description) in role_descriptions.items():
+            st.markdown(f"""
+            <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(233,69,96,0.3);
+                        border-radius:10px; padding:14px 18px; margin-bottom:10px;">
+                <div style="color:#f5a623; font-size:0.82rem; font-weight:700;
+                             text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">
+                    {label}
+                </div>
+                <div style="color:#cbd5e1; font-size:0.88rem; line-height:1.5;">
+                    {description}
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        with st.expander("🔑  View Access Credentials"):
+            for key, val in CREDENTIALS.items():
+                st.markdown(f"""
+                <div style="background:rgba(0,0,0,0.25); border-radius:8px;
+                            padding:12px 16px; margin-bottom:8px;">
+                    <div style="color:#f5a623; font-weight:700; font-size:0.9rem;
+                                margin-bottom:6px;">{val['label']}</div>
+                    <div style="display:flex; gap:16px;">
+                        <span style="color:#94a3b8; font-size:0.82rem;">User</span>
+                        <code style="color:#38bdf8; font-size:0.88rem;">{key}</code>
+                        <span style="color:#94a3b8; font-size:0.82rem; margin-left:8px;">Pass</span>
+                        <code style="color:#38bdf8; font-size:0.88rem;">{val['password']}</code>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+
     # ── Footer ───────────────────────────────────────────────────────────────
     st.markdown("""
-    <div class="footer">
-        AI Student Performance Assistant &nbsp;|&nbsp;
-        Dataset: Kaggle StudentPerformanceFactors &nbsp;|&nbsp;
-        SDG 4 · Vision 2030 · Vision 2035 &nbsp;|&nbsp;
-        Powered by scikit-learn · Plotly · Streamlit
+    <div style="text-align:center; color:#475569; font-size:0.78rem;
+                padding:36px 0 12px; border-top:1px solid rgba(255,255,255,0.06); margin-top:40px;">
+        AI Student Performance Assistant &nbsp;&middot;&nbsp;
+        Kaggle: StudentPerformanceFactors &nbsp;&middot;&nbsp;
+        SDG 4 &nbsp;&middot;&nbsp; Vision 2030 &nbsp;&middot;&nbsp; Vision 2035 &nbsp;&middot;&nbsp;
+        scikit-learn · Plotly · Streamlit
     </div>
     """, unsafe_allow_html=True)
 
