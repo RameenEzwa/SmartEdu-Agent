@@ -1,0 +1,29 @@
+Please refactor our current console/terminal-based application into a gorgeous, production-ready Streamlit web application. Rewrite app.py and update requirements.txt so that it launches beautifully inside the Replit Preview window.
+
+Follow these strict design and structural guidelines:
+
+1. LANDING & LOGIN GATEWAY
+Build a visually striking login panel right on the landing page using bright, high-contrast colors (Canva/Dusk design ethics). Users must select their role from a dropdown and enter these exact credentials to unlock their view:
+- Student Workspace (User: student | Pass: learn2030)
+- Teacher & School Admin (User: teacher | Pass: edu4all)
+- System IT Specialist (User: admin | Pass: sys2035)
+Include a "Sign Out" button in the sidebar once authenticated.
+
+2. THE 3 DISTINCT ROLE VIEWS
+- USER VIEW (Student): Features an interactive "AI Predictor" form (using sliders/dropdowns) to forecast their exam score based on habits, alongside personalized "Study Recommendations".
+- CLIENT VIEW (Teachers/School Administration): A beautiful dashboard with st.metric cards showing average scores, interactive Plotly charts (distribution histograms & scatter plots), and an automated "At-Risk Student Tracker" flagging anyone with a score under 60.
+- ADMIN VIEW (System/IT): Displays the dataset summary metrics explicitly tagged as a Kaggle source, a scrollable raw dataframe viewer, data integrity checks, and a button to mock-reload/re-ingest the data.
+
+3. GLOBAL STRATEGIC VISION & SDG 4 ALIGNMENT
+Dedicate a highly professional section on the landing page highlighting:
+- UN SDG 4 (Quality Education)
+- Vision 2030: Building a digital knowledge-based economy and upgrading workforce capabilities.
+- Vision 2035: Advancing digital transformation in education and utilizing AI predictive modeling for educational quality assurance.
+- Explain clearly how flagging student risk factors dynamically bridges the gap to achieve these national and global milestones.
+
+4. TECH STACK & ENGINE INTEGRATION
+- Process all 6,607 student rows from "StudentPerformanceFactors.csv" cleanly using pandas, numpy, and scikit-learn (RandomForestRegressor or similar).
+- Inside the recommendation backend logic, add clear code documentation comments showing standard API integration mapping to the LMSYS / LM Arena API (https://api.lmsys.org/v1/chat/completions).
+- Swap out all older matplotlib graphs for modern, interactive Plotly charts.
+
+Please modify the project configuration files so the Replit Preview window automatically discovers and opens the Streamlit local web server as soon as you finish building it!
