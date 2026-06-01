@@ -4,14 +4,33 @@ title = "AI Student Performance Assistant"
 version = "1.0.0"
 id = "3B4_FFSkEVBkAeYMFRJ2e"
 
+# ─── Streamlit App (primary service) ────────────────────────────────────────
 [[services]]
 localPort = 5000
 name = "Streamlit App"
 paths = ["/"]
 
 [services.development]
-run = "cd /home/runner/workspace/ai-student-assistant && python3.11 -m streamlit run app.py"
+run = "cd /home/runner/workspace/ai-student-assistant && python3.11 -m streamlit run app.py --server.port 5000 --server.headless true --server.enableCORS false --server.enableXsrfProtection false"
 
+[services.production]
+
+[services.production.build]
+args = ["pip", "install", "-r", "/home/runner/workspace/ai-student-assistant/requirements.txt"]
+
+[services.production.run]
+args = [
+  "sh", "-c",
+  "cd /home/runner/workspace/ai-student-assistant && python3.11 -m streamlit run app.py --server.port 5000 --server.headless true --server.enableCORS false --server.enableXsrfProtection false --server.address 0.0.0.0"
+]
+
+[services.production.run.env]
+PORT = "5000"
+
+[services.production.health.startup]
+path = "/"
+
+# ─── Express API Server (secondary service) ──────────────────────────────────
 [[services]]
 localPort = 8080
 name = "API Server"
